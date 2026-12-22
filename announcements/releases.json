@@ -4,6 +4,35 @@
   "updatedAt": "2026-12-22T00:00:00Z",
   "releases": [
     {
+      "version": "0.1.97",
+      "date": "2026-12-22T00:00:00Z",
+      "sections": [
+        {
+          "title": "Voices",
+          "items": [
+            "**More voices, women and men:** pick from free voices or paid voices in Settings → Voice.",
+            "**Paid voices come with a plan.** Without one, OrraBot shows you how to subscribe."
+          ]
+        },
+        {
+          "title": "Plans",
+          "items": [
+            "**New plans:** Free, Starter, Pro, Power, Business and Enterprise. Yearly billing gives you 2 months free.",
+            "**Card and Espees payments** are confirmed properly again."
+          ]
+        },
+        {
+          "title": "Fixes",
+          "items": [
+            "**Bug reports reach us again.**",
+            "**Help links** open the right pages on orrabot.online.",
+            "**Company sign-in** is now at company.orrabot.online.",
+            "**Features that are not ready yet** are hidden until they are."
+          ]
+        }
+      ]
+    },
+    {
       "version": "0.1.96",
       "date": "2026-12-22T00:00:00Z",
       "sections": [
