@@ -1,0 +1,62 @@
+{
+  "$schema": "./releases.schema.json",
+  "version": 1,
+  "updatedAt": "2026-12-22T00:00:00Z",
+  "releases": [
+    {
+      "version": "0.1.96",
+      "date": "2026-12-22T00:00:00Z",
+      "sections": [
+        {
+          "title": "Choosing a model",
+          "items": [
+            "**The chat's model menu is one short list:** your models, grouped by provider, with search.",
+            "**Pick what the menu shows** in Settings → AI → Chat model menu: switch whole providers or single models on or off."
+          ]
+        },
+        {
+          "title": "Your phone",
+          "items": [
+            "**Reach your computer from anywhere:** the Android app now connects through OrraBot Relay when you're away from home, encrypted end to end so the relay can't read anything. On your computer, sign in and turn on Anywhere, through OrraBot in Settings → Devices, then pair your phone again."
+          ]
+        },
+        {
+          "title": "Fixes",
+          "items": [
+            "**Signing in to Claude from Terminal works again:** the sign-in now saves where OrraBot looks for it.",
+            "**One Grok, not two:** Grok Build is hidden, since Grok already uses your SuperGrok plan. Turn it back on under More providers.",
+            "**Mac permissions that showed on but didn't work** are fixed when you allow them again from OrraBot.",
+            "**News and the model list** update again without a new version."
+          ]
+        }
+      ]
+    },
+    {
+      "version": "0.1.95",
+      "date": "2026-12-21T00:00:00Z",
+      "sections": [
+        {
+          "title": "Faster",
+          "items": [
+            "**The app starts faster** and does less in the background.",
+            "**Bots with thousands of conversations** no longer slow the app down."
+          ]
+        },
+        {
+          "title": "Chats",
+          "items": [
+            "**Long chats keep going:** bots shorten their own history before they reach the limit.",
+            "**PDFs open in a preview** beside the chat."
+          ]
+        },
+        {
+          "title": "Safer",
+          "items": [
+            "**Many more kinds of passwords and keys are hidden** in errors and logs.",
+            "**Attached files** are checked more strictly, and bots treat their contents as information, not instructions."
+          ]
+        }
+      ]
+    }
+  ]
+}
