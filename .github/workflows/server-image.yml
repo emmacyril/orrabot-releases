@@ -33,16 +33,22 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-      - uses: docker/setup-buildx-action@v3
-      - name: Copy both CPUs' images
+      - uses: imjasonh/setup-crane@v0.4
+      - name: Copy both CPUs' images, naming this repository as their source
         env:
           VERSION: ${{ inputs.version }}
           LATEST: ${{ inputs.latest }}
         run: |
           set -euo pipefail
-          tags=(-t "ghcr.io/emmacyril/orrabot-server:$VERSION")
-          [ "$LATEST" = true ] && tags+=(-t ghcr.io/emmacyril/orrabot-server:latest)
-          docker buildx imagetools create "${tags[@]}" \
-            --annotation "index:org.opencontainers.image.source=https://github.com/emmacyril/orrabot-releases" \
-            "ghcr.io/emmacyril/orrabot:$VERSION"
-          docker buildx imagetools inspect "ghcr.io/emmacyril/orrabot-server:$VERSION" | head -20
+          from=ghcr.io/emmacyril/orrabot:$VERSION
+          to=ghcr.io/emmacyril/orrabot-server
+          source=org.opencontainers.image.source=https://github.com/emmacyril/orrabot-releases
+          parts=()
+          for arch in amd64 arm64; do
+            crane mutate "$from" --platform "linux/$arch" --label "$source" -t "$to:$VERSION-$arch"
+            parts+=(-m "$to:$VERSION-$arch")
+          done
+          crane index append "${parts[@]}" -t "$to:$VERSION"
+          [ "$LATEST" = true ] && crane tag "$to:$VERSION" latest
+          crane manifest "$to:$VERSION"
+          for arch in amd64 arm64; do crane config "$to:$VERSION-$arch" | jq -r '.config.Labels["org.opencontainers.image.version"]'; done
