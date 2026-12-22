@@ -37,8 +37,8 @@ umask 022
 # update half-way. Output to a terminal that has gone is lost; .update/update.log keeps it.
 trap '' HUP PIPE
 
-REPO="ghcr.io/emmacyril/orrabot"
-PINNED="^ghcr\.io/emmacyril/orrabot@sha256:[0-9a-f]{64}$"
+REPO="ghcr.io/emmacyril/orrabot-server"
+PINNED="^ghcr\.io/emmacyril/orrabot-server@sha256:[0-9a-f]{64}$"
 STABLE_URL=${OMB_STABLE_URL:-https://raw.githubusercontent.com/emmacyril/orrabot-releases/channels/stable.json}
 NEWEST_URL=${OMB_NEWEST_URL:-https://api.github.com/repos/emmacyril/orrabot-releases/releases/latest}
 SERVICE=${OMB_UPDATE_SERVICE:-omb}

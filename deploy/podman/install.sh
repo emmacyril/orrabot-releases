@@ -21,11 +21,11 @@
 set -eu
 
 settings() {
-  IMAGE_REPO=ghcr.io/emmacyril/orrabot
+  IMAGE_REPO=ghcr.io/emmacyril/orrabot-server
   STABLE_URL=https://raw.githubusercontent.com/emmacyril/orrabot-releases/channels/stable.json
   RELEASES_URL=https://api.github.com/repos/emmacyril/orrabot-releases/releases/latest
   REPOSITORY_FILES=https://raw.githubusercontent.com/emmacyril/orrabot-releases
-  PINNED='^ghcr\.io/emmacyril/orrabot@sha256:[0-9a-f]{64}$'
+  PINNED='^ghcr\.io/emmacyril/orrabot-server@sha256:[0-9a-f]{64}$'
   # One copy of this repository's files to use instead (https://… or file:///…), as deploy/install.sh takes it.
   SOURCE_ASKED="${OMB_INSTALL_SOURCE:-}"
   INSTALL_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/orrabot"
@@ -637,7 +637,7 @@ run_uninstall() {
   say "To remove the data too (some files belong to the container's other ids, so through Podman):"
   say "  podman unshare rm -rf $INSTALL_DIR"
   say "The copies of the data update.sh kept: podman volume ls --filter label=com.orrabot.role=update-backup"
-  say "The downloaded images: podman image ls ghcr.io/emmacyril/orrabot"
+  say "The downloaded images: podman image ls ghcr.io/emmacyril/orrabot-server"
   if [ "$LOCAL_VM_BEFORE" = 1 ]; then desktops_left; fi
 }
 

@@ -1,0 +1,48 @@
+name: Server image
+
+# Copies a finished OrraBot server image into this repository's public package,
+# ghcr.io/emmacyril/orrabot-server, which the installer and updater pull.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Release to copy, like v0.1.96"
+        required: true
+      latest:
+        description: "Also tag it latest"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency: server-image
+
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check the version
+        env:
+          VERSION: ${{ inputs.version }}
+        run: '[[ "$VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "version must look like v0.1.96"; exit 1; }'
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/setup-buildx-action@v3
+      - name: Copy both CPUs' images
+        env:
+          VERSION: ${{ inputs.version }}
+          LATEST: ${{ inputs.latest }}
+        run: |
+          set -euo pipefail
+          tags=(-t "ghcr.io/emmacyril/orrabot-server:$VERSION")
+          [ "$LATEST" = true ] && tags+=(-t ghcr.io/emmacyril/orrabot-server:latest)
+          docker buildx imagetools create "${tags[@]}" \
+            --annotation "index:org.opencontainers.image.source=https://github.com/emmacyril/orrabot-releases" \
+            "ghcr.io/emmacyril/orrabot:$VERSION"
+          docker buildx imagetools inspect "ghcr.io/emmacyril/orrabot-server:$VERSION" | head -20

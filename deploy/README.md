@@ -5,7 +5,7 @@ run the business features in production (Installations and hosted sign-in, budge
 seats). The licence's price is not set yet: to use those features now, write to
 [contact@qubators.org](mailto:contact@qubators.org).
 
-Every route below runs the published server image, `ghcr.io/emmacyril/orrabot`, at the version of the newest release.
+Every route below runs the published server image, `ghcr.io/emmacyril/orrabot-server`, at the version of the newest release.
 
 ## One command, on your own domain (recommended)
 

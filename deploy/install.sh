@@ -20,7 +20,7 @@ set -eu
 settings() {
   SYSROOT="${OMB_INSTALL_SYSROOT:-}"
   INSTALL_DIR="${OMB_INSTALL_DIR:-/opt/orrabot}"
-  IMAGE_REPO=emmacyril/orrabot
+  IMAGE_REPO=emmacyril/orrabot-server
   RELEASES_URL=https://api.github.com/repos/emmacyril/orrabot-releases/releases/latest
   ADMIN_URL="${ORRABOT_ADMIN_URL:-https://cloud.orrabot.online}"
   SCRIPT_URL=https://raw.githubusercontent.com/emmacyril/orrabot-releases/main/deploy/install.sh
@@ -606,7 +606,7 @@ check_version() {
   fi
   release=$(newest_release || true)
   if [ -z "$release" ]; then
-    fix "The newest OrraBot release could not be read from api.github.com. GitHub limits how often one address may ask, and that limit can take up to an hour to reset. To install now, name a release yourself (see github.com/emmacyril/orrabot/releases): ... | sudo OMB_INSTALL_IMAGE=ghcr.io/$IMAGE_REPO:vX.Y.Z sh -s -- <the same options>. Otherwise check this server's outbound HTTPS and run this again later."
+    fix "The newest OrraBot release could not be read from api.github.com. GitHub limits how often one address may ask, and that limit can take up to an hour to reset. To install now, name a release yourself (see github.com/emmacyril/orrabot-releases/releases): ... | sudo OMB_INSTALL_IMAGE=ghcr.io/$IMAGE_REPO:vX.Y.Z sh -s -- <the same options>. Otherwise check this server's outbound HTTPS and run this again later."
     return
   fi
   registry_ask "$release"
