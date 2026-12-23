@@ -4,6 +4,19 @@
   "updatedAt": "2026-12-23T00:00:00Z",
   "releases": [
     {
+      "version": "0.1.99",
+      "date": "2026-12-23T00:00:00Z",
+      "sections": [
+        {
+          "title": "Phone",
+          "items": [
+            "**Pairing your phone after signing in works straight away.** Before, the secure connection could keep saying Connecting for many minutes, and the phone screen showed Secure access needs attention.",
+            "**Once you have entered the emailed code, you stay signed in.** The phone screen no longer asks you to sign in again while the secure connection starts."
+          ]
+        }
+      ]
+    },
+    {
       "version": "0.1.98",
       "date": "2026-12-23T00:00:00Z",
       "sections": [
