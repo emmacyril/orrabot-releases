@@ -4,6 +4,36 @@
   "updatedAt": "2026-12-23T00:00:00Z",
   "releases": [
     {
+      "version": "0.1.100",
+      "date": "2026-12-23T00:00:00Z",
+      "sections": [
+        {
+          "title": "Connected apps",
+          "items": [
+            "**Bots can use your connected apps again.** When an app call fails, the bot now gets a plain reason it can act on, instead of saying it cannot connect.",
+            "**Apps that need you to sign in again say so,** with a Reconnect button.",
+            "**Disconnecting an app is one tap.** Your Composio key shows with Replace and Remove."
+          ]
+        },
+        {
+          "title": "Phone",
+          "items": [
+            "**A new Home of its own,** with one tap to link your computer.",
+            "**Connect apps on the phone,** even without a computer: paste a Composio key, then connect, reconnect or disconnect apps. Your phone's bots can use them.",
+            "**Calls feel like a real conversation.** The bot starts speaking within a couple of seconds and stops when you talk over it.",
+            "**New bot and New group show OrraBot's faces.** Pick a face and a colour for each bot.",
+            "**No reply banner for the chat you are looking at or calling.**"
+          ]
+        },
+        {
+          "title": "Computer",
+          "items": [
+            "**Link your phone in one click** from the sidebar."
+          ]
+        }
+      ]
+    },
+    {
       "version": "0.1.99",
       "date": "2026-12-23T00:00:00Z",
       "sections": [
