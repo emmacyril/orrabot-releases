@@ -1,8 +1,29 @@
 {
   "$schema": "./releases.schema.json",
   "version": 1,
-  "updatedAt": "2026-12-22T00:00:00Z",
+  "updatedAt": "2026-12-23T00:00:00Z",
   "releases": [
+    {
+      "version": "0.1.98",
+      "date": "2026-12-23T00:00:00Z",
+      "sections": [
+        {
+          "title": "Calls",
+          "items": [
+            "**Calls are live now, like a phone call.** Your bot hears you as you speak and answers out loud as soon as you stop. You can talk over it any time.",
+            "**Free plans include 30 minutes of live calls a month.** Paid plans use their voice minutes. When the minutes run out, calls take turns until next month.",
+            "**Replies on a call are short and spoken,** with no voice notes to wait for."
+          ]
+        },
+        {
+          "title": "Voice",
+          "items": [
+            "**Voice replies play by themselves.** No more pressing play on an answer you just asked for.",
+            "**The bot's voice on a call starts much faster.**"
+          ]
+        }
+      ]
+    },
     {
       "version": "0.1.97",
       "date": "2026-12-22T00:00:00Z",
